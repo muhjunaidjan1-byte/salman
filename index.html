@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Game - salman</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .quiz-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      width: 450px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .option {
+      display: block;
+      margin: 10px 0;
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #e0e0e0;
+    }
+    .correct {
+      background: #a8e6a3 !important;
+    }
+    .wrong {
+      background: #f7a1a1 !important;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .correct-text {
+      color: green;
+    }
+    .wrong-text {
+      color: red;
+    }
+    #score {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h2 id="question">Loading...</h2>
+    <div id="options"></div>
+    <div id="feedback" class="feedback"></div>
+    <p id="score"></p>
+  </div>
+
+  <script>
+    const quizData = [
+      { question: "mara naam kya hai?", options: ["Ali", "salman", "Ahmed", "Raza"], answer: "salman" },
+      { question: "mara favourite color kaunsa hai?", options: ["Red", "Blue", "Black", "Green"], answer: "Black" },
+      { question: "mara favourite khana kya hai?", options: ["Pizza", "fish", "Burger", "Daal"], answer: "fish" },
+      { question: "mara favourite fruit kaunsa hai?", options: ["Apple", "Banana", "Mango", "Orange"], answer: "Mango" },
+      { question: "mara favourite movie kaunsi hai?", options: ["indan", "Dangal", "pathaan", "Krrish"], answer: "pathaan" },
+      { question: "mara favourite subject kaunsa hai?", options: ["Maths", "Sindhi", "Science", "English"], answer: "English" },
+      { question: "mara favourite game kaunsa hai?", options: ["Football", "Hockey", "Cricket", "Kabaddi"], answer: "Cricket" },
+      { question: "mara kaunsa season pasand hai?", options: ["Winter", "Summer", "Bahar", "Rainy"], answer: "Bahar" },
+      { question: "mara age kitni hai?", options: ["25", "30", "35", "40"], answer: "35" },
+      { question: "Kya mai shaadi hui hai?", options: ["Haan", "Nahi", "Soch raha hu", "Pata nahi"], answer: "Haan" }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+    const scoreEl = document.getElementById("score");
+
+    function loadQuestion() {
+      feedbackEl.innerHTML = "";
+      const q = quizData[currentQ];
+      questionEl.innerText = q.question;
+      optionsEl.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("div");
+        btn.classList.add("option");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, q.answer);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, correct) {
+      const allOptions = document.querySelectorAll(".option");
+      allOptions.forEach(opt => opt.style.pointerEvents = "none");
+
+      if (selected.innerText === correct) {
+        selected.classList.add("correct");
+        feedbackEl.innerHTML = "✅ Sahi jawab hai!";
+        feedbackEl.className = "feedback correct-text";
+        score++;
+      } else {
+        selected.classList.add("wrong");
+        feedbackEl.innerHTML = "❌ Galat jawab hai!";
+        feedbackEl.className = "feedback wrong-text";
+        allOptions.forEach(opt => {
+          if (opt.innerText === correct) opt.classList.add("correct");
+        });
+      }
+
+      setTimeout(nextQuestion, 1500);
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        questionEl.innerText = "🎉 Quiz Khatam!";
+        optionsEl.innerHTML = "";
+        feedbackEl.innerHTML = "";
+        scoreEl.innerText = "Aapka Final Score: " + score + " / " + quizData.length;
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
